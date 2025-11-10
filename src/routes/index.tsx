@@ -1,11 +1,18 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useLoaderData } from '@tanstack/react-router'
 import logo from '../logo.svg'
+import { fetchSteamLibrary } from '../library'
 
 export const Route = createFileRoute('/')({
   component: App,
+  loader: async () => {
+    const data = await fetchSteamLibrary()
+    return { data }
+  },
 })
 
 function App() {
+  const { data } = useLoaderData({ from: Route })
+  console.log(data)
   return (
     <div className="text-center">
       <header className="min-h-screen flex flex-col items-center justify-center bg-[#282c34] text-white text-[calc(10px+2vmin)]">
